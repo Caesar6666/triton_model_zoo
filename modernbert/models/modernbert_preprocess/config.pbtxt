@@ -1,0 +1,38 @@
+name: "modernbert_preprocess"
+backend: "python"
+max_batch_size: 64
+default_model_filename: "preprocess.py"
+
+input [
+    {
+        name: "texts"
+        data_type: TYPE_STRING
+        dims: [ -1 ]
+    }
+]
+
+output [
+    {
+        name: "input_ids"
+        data_type: TYPE_INT64
+        dims: [ -1 ]
+    },
+    {
+        name: "attention_mask"
+        data_type: TYPE_INT64
+        dims: [ -1 ]
+    }
+]
+
+# 参数配置：置信度阈值
+parameters: {
+  key: "max_len"
+  value: { max_len: "128" }
+}
+
+instance_group [
+  {
+    count: 32
+    kind: KIND_CPU
+  }
+]

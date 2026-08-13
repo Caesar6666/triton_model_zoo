@@ -1,0 +1,40 @@
+name: "modernbert_inference"
+backend: "onnxruntime"
+default_model_filename: "modernbert-base_fp16.onnx"
+# backend: "tensorrt"
+# default_model_filename: "modernbert-base_fp16.plan"
+max_batch_size: 64
+
+dynamic_batching {
+  max_queue_delay_microseconds: 500
+  preferred_batch_size: [ 4, 8, 16, 32, 64 ]
+}
+
+input [
+  {
+    name: "input_ids"
+    data_type: TYPE_INT64
+    dims: [ -1 ]
+  },
+  {
+    name: "attention_mask"
+    data_type: TYPE_INT64
+    dims: [ -1 ]
+  }
+]
+
+output [
+  {
+    name: "logits"
+    data_type: TYPE_FP32
+    dims: [ -1, 50368 ]
+  }
+]
+
+instance_group [
+  {
+    count: 1
+    kind: KIND_GPU
+    gpus: [0]  # 使用第 0 号 GPU
+  }
+]

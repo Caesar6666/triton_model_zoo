@@ -1,0 +1,33 @@
+name: "modernbert_postprocess"
+backend: "python"
+max_batch_size: 64
+default_model_filename: "postprocess.py"
+
+input [
+  {
+    name: "logits"
+    data_type: TYPE_FP32
+    dims: [ -1, 50368 ]
+  }
+]
+
+output [
+  {
+    name: "predicted_class"
+    data_type: TYPE_INT64
+    dims: [ 1 ]
+  },
+  {
+    name: "confidence"
+    data_type: TYPE_FP32
+    dims: [ 1 ]
+  }
+]
+
+
+instance_group [
+  {
+    count: 32
+    kind: KIND_CPU
+  }
+]
