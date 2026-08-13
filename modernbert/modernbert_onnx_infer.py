@@ -248,7 +248,7 @@ def parse_opt():
     parser.add_argument('--model', '-m',
                         type=str,
                         required=False,
-                        default="model_fp16.onnx",
+                        default="modernbert-base_fp16.onnx",
                         help='onnx model name')
     parser.add_argument('--token_path', '-t',
                         type=str,
