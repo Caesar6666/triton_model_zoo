@@ -1,5 +1,5 @@
 # onnx 转tensorrt
-nerdctl run --gpus "device=1" -v $(pwd):/workspace -it nvcr.io/nvidia/tensorrt:24.05-py3 \
+nerdctl run --gpus 1 -v $(pwd):/workspace -it nvcr.io/nvidia/tensorrt:24.05-py3 \
     bash -c \
     "cd /workspace && \
 trtexec \
